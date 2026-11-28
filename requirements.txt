@@ -1,5 +1,1 @@
 streamlit
-pandas
-thefuzz
-python-Levenshtein
-indic-transliteration
