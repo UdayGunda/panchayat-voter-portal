@@ -19,9 +19,10 @@ st.markdown("""
         height: 0 !important;
     }
 
+    /* Force Light Canvas on Mobile */
     .stApp {
         background-color: #F0F2F5 !important;
-        color: #111827 !important;
+        color: #0F172A !important;
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
@@ -29,25 +30,25 @@ st.markdown("""
         max-width: 620px !important;
         width: 100% !important;
         margin: 0 auto !important;
-        padding-top: 0.8rem !important;
+        padding-top: 0.6rem !important;
         padding-bottom: 4rem !important;
-        padding-left: 12px !important;
-        padding-right: 12px !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
     }
 
-    /* Statutory Masthead: Balanced Proportions */
+    /* Statutory Masthead: Responsive & No Ellipsis */
     .gov-masthead {
-        background: #FFFFFF;
+        background: #FFFFFF !important;
         border-top: 3.5px solid #138808;
         border-bottom: 2px solid #002B49;
         border-radius: 8px;
-        padding: 10px 14px;
+        padding: 10px 12px;
         margin-bottom: 14px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
     }
     .gov-title-block {
         display: flex;
@@ -67,34 +68,30 @@ st.markdown("""
         min-width: 0;
     }
     .gov-portal-name {
-        font-size: 13.5px;
+        font-size: 12.5px;
         font-weight: 800;
-        color: #002B49;
+        color: #002B49 !important;
         letter-spacing: -0.2px;
         text-transform: uppercase;
-        line-height: 1.2;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        line-height: 1.25;
+        white-space: normal;
+        word-break: break-word;
     }
     .gov-sub-dept {
-        font-size: 10px;
+        font-size: 9.5px;
         font-weight: 600;
-        color: #64748B;
-        letter-spacing: 0.2px;
+        color: #475569 !important;
+        letter-spacing: 0.1px;
         line-height: 1.2;
         margin-top: 2px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
     }
 
     /* Balanced Attribution Badge */
     .gov-desk-badge {
-        background: #FFFDF5;
+        background: #FFFDF5 !important;
         border: 1px solid #D97706;
         border-radius: 6px;
-        padding: 5px 10px;
+        padding: 5px 9px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -105,50 +102,90 @@ st.markdown("""
     }
     .badge-telugu-lead {
         font-family: 'Noto Sans Telugu', sans-serif;
-        font-size: 10.5px;
+        font-size: 10px;
         font-weight: 800;
-        color: #92400E;
+        color: #92400E !important;
         line-height: 1.15;
-        letter-spacing: 0.1px;
     }
     .badge-english-title {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 10px;
+        font-size: 9px;
         font-weight: 800;
-        color: #78350F;
+        color: #78350F !important;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.3px;
         line-height: 1.15;
         margin-top: 2px;
     }
 
-    /* Form Controls */
+    /* CRITICAL FIX: Explicit Label & Input Colors on Mobile Dark Mode */
+    [data-testid="stWidgetLabel"] label, 
+    [data-testid="stWidgetLabel"] p {
+        color: #002B49 !important;
+        font-weight: 800 !important;
+        font-size: 11px !important;
+        letter-spacing: 0.6px !important;
+        text-transform: uppercase !important;
+        opacity: 1 !important;
+    }
+
+    /* Input Field Background and Text */
     .stTextInput > div > div > input {
-        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
         color: #0F172A !important;
-        border: 1.5px solid #CBD5E1 !important;
+        border: 1.5px solid #94A3B8 !important;
         border-radius: 6px !important;
         font-size: 14.5px !important;
         font-weight: 600 !important;
-        padding: 9px 12px !important;
+        padding: 10px 12px !important;
         min-height: 44px !important;
+    }
+    .stTextInput > div > div > input::placeholder {
+        color: #64748B !important;
+        opacity: 1 !important;
+        font-weight: 500 !important;
     }
     .stTextInput > div > div > input:focus {
         border-color: #002B49 !important;
-        box-shadow: 0 0 0 3px rgba(0, 43, 73, 0.12) !important;
+        box-shadow: 0 0 0 3px rgba(0, 43, 73, 0.15) !important;
     }
-    .stSelectbox > div > div {
-        background: #FFFFFF !important;
-        color: #0F172A !important;
-        border: 1.5px solid #CBD5E1 !important;
+
+    /* Selectbox Styling */
+    div[data-baseweb="select"] {
+        background-color: #FFFFFF !important;
+        border: 1.5px solid #94A3B8 !important;
         border-radius: 6px !important;
-        font-weight: 700 !important;
         min-height: 44px !important;
+    }
+    div[data-baseweb="select"] * {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        font-weight: 700 !important;
+        font-size: 14px !important;
+    }
+    div[data-baseweb="popover"] {
+        background-color: #FFFFFF !important;
+    }
+    div[data-baseweb="popover"] * {
+        color: #0F172A !important;
+    }
+
+    /* Alert / Guidance Box */
+    [data-testid="stAlert"] {
+        background-color: #002B49 !important;
+        color: #FFFFFF !important;
+        border-radius: 8px !important;
+        border: none !important;
+    }
+    [data-testid="stAlert"] p {
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
+        font-size: 13.5px !important;
     }
 
     /* Record Slip Card */
     .gov-elector-card {
-        background: #FFFFFF;
+        background: #FFFFFF !important;
         border: 1.5px solid #CBD5E1;
         border-radius: 8px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -191,7 +228,7 @@ st.markdown("""
         gap: 12px;
     }
     .elector-name {
-        font-size: 19px;
+        font-size: 18px;
         font-weight: 800;
         color: #0F172A;
         letter-spacing: -0.3px;
@@ -216,7 +253,7 @@ st.markdown("""
         border-radius: 7px;
         padding: 8px 12px;
         text-align: center;
-        min-width: 88px;
+        min-width: 86px;
         border: 1px solid #B45309;
         box-shadow: 0 2px 5px rgba(217, 119, 6, 0.22);
         display: flex;
@@ -224,7 +261,7 @@ st.markdown("""
         align-items: center;
     }
     .serial-caption {
-        font-size: 8.5px;
+        font-size: 8px;
         font-weight: 800;
         letter-spacing: 0.8px;
         text-transform: uppercase;
@@ -234,7 +271,7 @@ st.markdown("""
     }
     .serial-number {
         font-family: -apple-system, BlinkMacSystemFont, monospace;
-        font-size: 26px;
+        font-size: 25px;
         font-weight: 900;
         line-height: 1.1;
         margin-top: 2px;
@@ -250,14 +287,14 @@ st.markdown("""
         justify-content: space-between;
     }
     .perforation-title {
-        font-size: 10.5px;
+        font-size: 10px;
         font-weight: 800;
         color: #334155;
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
     .counterfoil-label {
-        font-size: 9.5px;
+        font-size: 9px;
         font-weight: 800;
         color: #64748B;
         text-transform: uppercase;
@@ -290,13 +327,13 @@ st.markdown("""
         text-transform: uppercase;
     }
     .adj-meta {
-        font-size: 10.5px;
+        font-size: 10px;
         color: #64748B;
         text-transform: uppercase;
         font-weight: 600;
     }
     .adj-boundary {
-        font-size: 10.5px;
+        font-size: 10px;
         color: #94A3B8;
         font-style: italic;
         padding: 3px 0;
@@ -310,7 +347,7 @@ def get_db():
 
 conn = get_db()
 
-# Statutory Masthead: Fixed Proportions
+# Statutory Masthead
 st.markdown("""<div class="gov-masthead">
 <div class="gov-title-block">
 <span class="gov-emblem">🇮🇳</span>
@@ -325,7 +362,7 @@ st.markdown("""<div class="gov-masthead">
 </div>
 </div>""", unsafe_allow_html=True)
 
-# Portal Query Controls
+# Query Controls
 col1, col2 = st.columns([1, 2.3])
 
 with col1:
