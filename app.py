@@ -118,7 +118,7 @@ st.markdown("""
         margin-top: 2px;
     }
 
-    /* CRITICAL FIX: Explicit Label & Input Colors on Mobile Dark Mode */
+    /* Explicit Label & Input Colors on Mobile Dark Mode */
     [data-testid="stWidgetLabel"] label, 
     [data-testid="stWidgetLabel"] p {
         color: #002B49 !important;
@@ -129,7 +129,7 @@ st.markdown("""
         opacity: 1 !important;
     }
 
-    /* Input Field Background and Text */
+    /* Input Field */
     .stTextInput > div > div > input {
         background-color: #FFFFFF !important;
         color: #0F172A !important;
@@ -163,24 +163,25 @@ st.markdown("""
         font-weight: 700 !important;
         font-size: 14px !important;
     }
-    div[data-baseweb="popover"] {
-        background-color: #FFFFFF !important;
-    }
-    div[data-baseweb="popover"] * {
-        color: #0F172A !important;
-    }
 
-    /* Alert / Guidance Box */
-    [data-testid="stAlert"] {
-        background-color: #002B49 !important;
+    /* High-Contrast Guidance Box */
+    .guidance-box {
+        background: #002B49;
         color: #FFFFFF !important;
-        border-radius: 8px !important;
-        border: none !important;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-top: 14px;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.45;
+        box-shadow: 0 2px 6px rgba(0, 43, 73, 0.12);
+        display: flex;
+        align-items: center;
+        gap: 10px;
     }
-    [data-testid="stAlert"] p {
-        color: #FFFFFF !important;
-        font-weight: 600 !important;
-        font-size: 13.5px !important;
+    .guidance-icon {
+        font-size: 18px;
+        flex-shrink: 0;
     }
 
     /* Record Slip Card */
@@ -419,9 +420,12 @@ if search_query.strip():
     matches = cur.fetchall()
     
     if not matches:
-        st.warning(f"No statutory records found matching '{search_query}'. Please verify spelling.")
+        st.markdown("""<div class="guidance-box" style="background: #991B1B;">
+<span class="guidance-icon">⚠️</span>
+<span>No statutory records found matching your query. Please verify spelling.</span>
+</div>""", unsafe_allow_html=True)
     else:
-        st.markdown(f"<div style='font-size: 11px; font-weight: 800; color: #475569; margin-top: 4px; margin-bottom: 8px; text-transform: uppercase;'>ELECTOR RECORDS RETRIEVED: {len(matches)} RECORD(S)</div>", unsafe_allow_html=True)
+        st.markdown(f"<div style='font-size: 11px; font-weight: 800; color: #475569; margin-top: 6px; margin-bottom: 8px; text-transform: uppercase;'>ELECTOR RECORDS RETRIEVED: {len(matches)} RECORD(S)</div>", unsafe_allow_html=True)
         
         for serial_no, ward_no, voter_name, relation_name in matches:
             cur.execute("""
@@ -480,4 +484,7 @@ if search_query.strip():
 
             st.markdown(full_card_html, unsafe_allow_html=True)
 else:
-    st.info("Enter an elector name, relation name, or serial number to inspect statutory roll records.")
+    st.markdown("""<div class="guidance-box">
+<span class="guidance-icon">🔍</span>
+<span>Enter an elector name, relation name, or serial number to inspect statutory roll records.</span>
+</div>""", unsafe_allow_html=True)
